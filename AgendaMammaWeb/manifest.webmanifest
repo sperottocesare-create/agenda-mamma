@@ -1,0 +1,16 @@
+{
+  "name": "Agenda Mamma",
+  "short_name": "Agenda",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f7f1ea",
+  "theme_color": "#f7f1ea",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

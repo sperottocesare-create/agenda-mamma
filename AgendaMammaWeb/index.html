@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f1ea">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Agenda Mamma">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Agenda Mamma</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Parrucchiera</p>
+        <h1>Agenda Mamma</h1>
+      </div>
+      <button class="icon-button primary" id="newAppointmentButton" aria-label="Nuovo appuntamento">+</button>
+    </header>
+
+    <main>
+      <section class="panel agenda-panel" id="agendaView">
+        <div class="toolbar">
+          <div class="segmented" role="tablist" aria-label="Vista calendario">
+            <button class="active" data-view="day">Giorno</button>
+            <button data-view="week">Settimana</button>
+            <button data-view="month">Mese</button>
+          </div>
+          <input type="date" id="selectedDate">
+        </div>
+        <div id="agendaList" class="agenda-list"></div>
+      </section>
+
+      <section class="panel hidden" id="clientsView">
+        <div class="section-title">
+          <h2>Clienti</h2>
+          <span id="clientCount">0</span>
+        </div>
+        <input class="search" id="clientSearch" type="search" placeholder="Cerca cliente">
+        <div id="clientsList" class="clients-list"></div>
+      </section>
+
+      <section class="panel hidden" id="statsView">
+        <div class="section-title">
+          <h2>Statistiche</h2>
+        </div>
+        <div class="stats-grid">
+          <div class="stat">
+            <span>Incasso oggi</span>
+            <strong id="dayIncome">€0</strong>
+          </div>
+          <div class="stat">
+            <span>Incasso mese</span>
+            <strong id="monthIncome">€0</strong>
+          </div>
+          <div class="stat">
+            <span>Clienti</span>
+            <strong id="statsClients">0</strong>
+          </div>
+          <div class="stat">
+            <span>Appuntamenti</span>
+            <strong id="statsAppointments">0</strong>
+          </div>
+        </div>
+        <div class="backup-actions">
+          <button id="exportButton">Esporta backup</button>
+          <label class="file-button">
+            Importa backup
+            <input id="importInput" type="file" accept="application/json">
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Navigazione principale">
+      <button class="active" data-tab="agendaView">Agenda</button>
+      <button data-tab="clientsView">Clienti</button>
+      <button data-tab="statsView">Statistiche</button>
+    </nav>
+  </div>
+
+  <dialog id="appointmentDialog">
+    <form method="dialog" id="appointmentForm">
+      <header class="dialog-header">
+        <h2>Nuovo appuntamento</h2>
+        <button class="icon-button" value="cancel" aria-label="Chiudi">×</button>
+      </header>
+
+      <label>
+        Nome cliente
+        <input id="customerName" required autocomplete="name">
+      </label>
+
+      <label>
+        Telefono
+        <input id="customerPhone" inputmode="tel" autocomplete="tel">
+      </label>
+
+      <div class="field-row">
+        <label>
+          Data
+          <input id="appointmentDate" type="date" required>
+        </label>
+        <label>
+          Ora
+          <input id="appointmentTime" type="time" required>
+        </label>
+      </div>
+
+      <label>
+        Durata
+        <select id="duration">
+          <option value="30">30 minuti</option>
+          <option value="45">45 minuti</option>
+          <option value="60" selected>60 minuti</option>
+          <option value="90">90 minuti</option>
+          <option value="120">120 minuti</option>
+          <option value="180">180 minuti</option>
+        </select>
+      </label>
+
+      <fieldset>
+        <legend>Servizi</legend>
+        <div class="service-grid" id="servicesGrid"></div>
+      </fieldset>
+
+      <label>
+        Note
+        <textarea id="notes" rows="3"></textarea>
+      </label>
+
+      <footer class="dialog-actions">
+        <button value="cancel">Annulla</button>
+        <button class="primary" id="saveAppointmentButton" value="default">Salva</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
